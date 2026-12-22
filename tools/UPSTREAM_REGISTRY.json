@@ -1,0 +1,56 @@
+{
+  "SERENITY": {
+    "role": "design-time synthesis",
+    "adoption_status": "unverified",
+    "language": "to_be_confirmed",
+    "license": "to_be_confirmed"
+  },
+  "SIMOC-ABM": {
+    "role": "closed-loop atmosphere and water reference",
+    "adoption_status": "reference",
+    "language": "Python",
+    "license": "GPL-3.0"
+  },
+  "BioSim": {
+    "role": "reference design only",
+    "adoption_status": "not_runnable",
+    "language": "Java",
+    "license": "GPL-3.0"
+  },
+  "tubular-photobioreactor-model": {
+    "role": "algal-module reference",
+    "adoption_status": "reference",
+    "language": "Julia",
+    "license": "MIT"
+  },
+  "MAGMA": {
+    "role": "algal cross-check",
+    "adoption_status": "reference",
+    "language": "MATLAB",
+    "license": "verify_at_source"
+  },
+  "farmingpy": {
+    "role": "crop data assimilation reference",
+    "adoption_status": "reference",
+    "language": "Python",
+    "license": "MIT"
+  },
+  "OpenAlea": {
+    "role": "later organ-scale crop detail",
+    "adoption_status": "reference",
+    "language": "Python/C",
+    "license": "CeCILL-C"
+  },
+  "ai-pomona": {
+    "role": "sensor-to-model interface pattern",
+    "adoption_status": "reference",
+    "language": "Python",
+    "license": "Apache-2.0"
+  },
+  "Agronaut": {
+    "role": "aquaponics and hydroponics mass-balance reference",
+    "adoption_status": "reference",
+    "language": "Python",
+    "license": "MIT"
+  }
+}

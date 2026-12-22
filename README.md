@@ -38,6 +38,26 @@ python -m pbrbiosphere
 
 The command writes `results/baseline_simulation.csv`, five scenario CSVs under `results/scenarios/`, and biomass, dissolved-oxygen and DIC plots under `results/figures/`. The default run is a five-day illustrative PBR-02 run. Its default parameter values are not validated biological measurements.
 
+## Run the GAIAGENESIS architecture scenarios
+
+The repository also exposes a thin architecture orchestrator for the underwater and desert/ASAL configurations:
+
+```bash
+python -m pbrbiosphere --gaiagenesis --scenario configs/underwater.json
+python -m pbrbiosphere --gaiagenesis --scenario configs/desert.json
+```
+
+These runs use `ARCH_EXPLORE`, write a provenance receipt under `task-receipts/`, and retain `NOT_ASSESSED` claim statuses. They do not establish coupled biological, crop, or physical-system validity.
+
+Run every principal scenario with:
+
+```bash
+python -m pbrbiosphere --gaiagenesis --all
+gaiagenesis --gaiagenesis --all
+```
+
+The GAIAGENESIS package provides canonical state types, flux ledgers, deterministic event timing, conservation diagnostics, reduced-order domain models and JSON run receipts. All scientific parameters and outputs remain illustrative or software-verified unless independently assessed in a declared domain.
+
 To change duration, initial conditions, parameters or environment, use the Python API. For example:
 
 ```python

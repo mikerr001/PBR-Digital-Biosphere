@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pbr-digital-biosphere.local/schemas/run-receipt.schema.json",
+  "title": "GAIAGENESIS Run Receipt",
+  "type": "object",
+  "required": ["receipt_sha256", "run"],
+  "properties": {
+    "receipt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "run": {
+      "type": "object",
+      "required": ["manifest", "result"],
+      "properties": {
+        "manifest": {
+          "type": "object",
+          "required": [
+            "execution_profile",
+            "evidence_statuses",
+            "module_statuses",
+            "claim_statuses",
+            "numerical_status"
+          ],
+          "properties": {
+            "execution_profile": {"const": "ARCH_EXPLORE"},
+            "evidence_statuses": {"type": "object"},
+            "module_statuses": {"type": "object"},
+            "claim_statuses": {"type": "object"},
+            "numerical_status": {"enum": ["OK", "FAILED"]}
+          }
+        },
+        "result": {"type": "object"}
+      }
+    }
+  }
+}

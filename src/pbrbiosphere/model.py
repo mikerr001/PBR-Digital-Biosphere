@@ -22,22 +22,23 @@ def rhs(t: float, y: np.ndarray, p: ModelParameters, env: Environment) -> np.nda
 
     growth_biomass = mu * x
     decay_biomass = p.decay * x
-    d_x = growth_biomass - decay_biomass
-
-    # Reduced carbon bookkeeping: fixed biomass quota and complete decay return.
     o2_resp = oxygen_consumption(x, p.respiration)
     c_resp = o2_resp * p.respiratory_quotient
+    respiration_biomass = c_resp / p.q_c
+    d_x = growth_biomass - decay_biomass - respiration_biomass
+
+    # Reduced carbon bookkeeping: fixed biomass quota and complete decay/respiration return.
     c_biomass_net = p.q_c * d_x
     # Enforce the physical dark limit: no light-driven gross photosynthesis at I=0.
     c_gross_fix = 0.0 if light <= 0.0 else max(0.0, c_biomass_net + c_resp)
     o2_gross = gross_oxygen_from_carbon(c_gross_fix, p.photosynthetic_quotient)
 
     # The reduced carbon pool closes exactly with the fixed biomass carbon quota:
-    # d(DIC + qC*X)/dt = 0. This is a simplifying closure, not a full cell model.
+    # d(DIC + qC*X)/dt = 0. Respiration transfers carbon from biomass to DIC.
     d_c = -p.q_c * d_x
     d_o = o2_gross - o2_resp
-    d_n = net_nutrient_change(mu, p.decay, x, p.q_n)
-    d_p = net_nutrient_change(mu, p.decay, x, p.q_p)
+    d_n = -p.q_n * d_x
+    d_p = -p.q_p * d_x
 
     # Prevent further uptake once a dissolved nutrient pool is depleted.
     if n <= 1e-12 and d_n < 0:

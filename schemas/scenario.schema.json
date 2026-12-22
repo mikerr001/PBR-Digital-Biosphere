@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pbr-digital-biosphere.local/schemas/scenario.schema.json",
+  "title": "GAIAGENESIS Scenario",
+  "type": "object",
+  "required": [
+    "scenario", "geometry", "external_medium", "external_temperature_c",
+    "pressure_kpa", "irradiance", "light_schedule", "humidity", "flow",
+    "energy", "initial_state", "duration_days", "solver",
+    "organism_profile", "maintenance", "provenance"
+  ],
+  "properties": {
+    "scenario": {"type": "string", "minLength": 1},
+    "duration_days": {"type": "number", "exclusiveMinimum": 0},
+    "pressure_kpa": {"type": "number", "exclusiveMinimum": 0},
+    "irradiance": {"type": "object", "required": ["value", "unit"]},
+    "light_schedule": {
+      "type": "object",
+      "required": ["photoperiod_hours", "day_hours"]
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source"],
+      "properties": {"source": {"type": "string", "minLength": 1}}
+    }
+  }
+}

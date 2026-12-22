@@ -1,0 +1,27 @@
+{
+  "scenario": "underwater",
+  "geometry": {"type": "configured_external", "volume_l": 1000.0},
+  "external_medium": "sea_water",
+  "external_temperature_c": 18.0,
+  "pressure_kpa": 150.0,
+  "irradiance": {"value": 100.0, "unit": "umol_photons_m2_s"},
+  "light_schedule": {"photoperiod_hours": 12.0, "day_hours": 24.0},
+  "humidity": {"type": "configured", "value": null},
+  "flow": {"type": "configured", "value": null, "unit": "L_h"},
+  "energy": {"supply_profile": "configured", "storage_capacity_wh": null},
+  "initial_state": {
+    "biomass_gDW_L": 0.10,
+    "dic_mmolC_L": 2.0,
+    "oxygen_mmol_L": 0.20,
+    "nitrogen_mmol_L": 1.0,
+    "phosphorus_mmol_L": 0.10
+  },
+  "duration_days": 5.0,
+  "solver": {"method": "RK45", "rtol": 1e-8, "atol": 1e-10, "points": 501},
+  "organism_profile": "illustrative_algae",
+  "maintenance": {"dust_cleaning_days": null, "inspection_days": null},
+  "provenance": {
+    "source": "ARCH_EXPLORE illustrative configuration",
+    "data_ids": []
+  }
+}

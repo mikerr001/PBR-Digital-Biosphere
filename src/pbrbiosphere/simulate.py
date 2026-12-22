@@ -25,9 +25,16 @@ def _forcing_boundaries(days: float, env: Environment) -> list[float]:
 def run_simulation(days: float = 5.0, points: int = 501,
                    params: ModelParameters | None = None,
                    initial: InitialState | None = None,
-                   environment: Environment | None = None) -> pd.DataFrame:
+                   environment: Environment | None = None,
+                   method: str = "RK45",
+                   rtol: float = 1e-8,
+                   atol: float = 1e-10) -> pd.DataFrame:
     if days <= 0 or points < 2:
         raise ValueError("days must be > 0 and points must be >= 2")
+    if method not in ("RK45", "RK23", "DOP853", "Radau", "BDF", "LSODA"):
+        raise ValueError("unsupported solver method")
+    if not np.isfinite(rtol) or rtol <= 0 or not np.isfinite(atol) or atol <= 0:
+        raise ValueError("solver tolerances must be finite and > 0")
     p, s, env = params or ModelParameters(), initial or InitialState(), environment or Environment()
     p.validate()
     s.validate()
@@ -45,7 +52,7 @@ def run_simulation(days: float = 5.0, points: int = 501,
         if abs(local[-1] - right) > 1e-10:
             local = np.append(local, right)
         sol = solve_ivp(lambda t, y: rhs(t, y, p, env), (left, right), current,
-                        t_eval=local, method="RK45", rtol=1e-8, atol=1e-10,
+                        t_eval=local, method=method, rtol=rtol, atol=atol,
                         max_step=max((right - left) / 20.0, 1e-6))
         if not sol.success:
             raise RuntimeError(sol.message)

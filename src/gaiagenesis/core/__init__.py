@@ -1,0 +1,1 @@
+"""Canonical GAIAGENESIS core types."""
